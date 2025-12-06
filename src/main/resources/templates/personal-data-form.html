@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ввод персональных данных</title>
+    <style>
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        input, select { width: 300px; padding: 8px; }
+        .error { color: red; font-size: 14px; }
+        .checkbox-group { display: flex; align-items: center; }
+        .checkbox-group input { width: auto; margin-right: 10px; }
+    </style>
+</head>
+<body>
+<h1>Ввод персональных данных</h1>
+
+<form th:action="@{/api/save}" th:object="${personalData}" method="post">
+    <div class="form-group">
+        <label>Фамилия *</label>
+        <input type="text" th:field="*{lastName}" required>
+        <div th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}" class="error"></div>
+    </div>
+
+    <div class="form-group">
+        <label>Имя *</label>
+        <input type="text" th:field="*{firstName}" required>
+        <div th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}" class="error"></div>
+    </div>
+
+    <div class="form-group">
+        <label>Гражданство *</label>
+        <select th:field="*{citizenship}" required>
+            <option value="">-- Выберите страну --</option>
+            <option th:each="country : ${countries}"
+                    th:value="${country}"
+                    th:text="${country}"></option>
+        </select>
+        <div th:if="${#fields.hasErrors('citizenship')}" th:errors="*{citizenship}" class="error"></div>
+    </div>
+
+    <div class="form-group">
+        <label>Дата въезда *</label>
+        <input type="date" th:field="*{entryDate}" required>
+        <div th:if="${#fields.hasErrors('entryDate')}" th:errors="*{entryDate}" class="error"></div>
+    </div>
+
+    <div class="form-group checkbox-group">
+        <input type="checkbox" th:field="*{highQualifiedSpecialist}">
+        <label>Являюсь высококвалифицированным специалистом</label>
+    </div>
+
+    <button type="submit">Сохранить данные</button>
+</form>
+</body>
+</html>

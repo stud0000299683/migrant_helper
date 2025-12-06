@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Данные сохранены</title>
+</head>
+<body>
+<h1>Данные успешно сохранены!</h1>
+
+<div>
+    <p><strong>ФИО:</strong> <span th:text="${personalData.lastName + ' ' + personalData.firstName}"></span></p>
+    <p><strong>Гражданство:</strong> <span th:text="${personalData.citizenship}"></span></p>
+    <p><strong>Дата въезда:</strong> <span th:text="${personalData.entryDate}"></span></p>
+    <p><strong>ВКС:</strong> <span th:text="${personalData.highQualifiedSpecialist ? 'Да' : 'Нет'}"></span></p>
+</div>
+
+<a th:href="@{/api/roadmap/} + ${personalData.id}">Получить дорожную карту</a>
+</body>
+</html>

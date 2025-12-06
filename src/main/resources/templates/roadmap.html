@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Дорожная карта</title>
+    <style>
+        .step { border: 1px solid #ccc; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .step-number { background: #007bff; color: white; padding: 5px 10px; border-radius: 50%; display: inline-block; margin-right: 10px; }
+        .deadline { color: #d9534f; font-weight: bold; }
+    </style>
+</head>
+<body>
+<h1>Дорожная карта</h1>
+
+<div th:object="${roadmap.personalData}">
+    <h2>Персональные данные:</h2>
+    <p><strong>ФИО:</strong> <span th:text="*{lastName + ' ' + firstName}"></span></p>
+    <p><strong>Гражданство:</strong> <span th:text="*{citizenship}"></span></p>
+    <p><strong>Дата въезда:</strong> <span th:text="*{entryDate}"></span></p>
+    <p><strong>ВКС:</strong> <span th:text="*{highQualifiedSpecialist ? 'Да' : 'Нет'}"></span></p>
+</div>
+
+<h2>План действий:</h2>
+<div th:each="step : ${roadmap.steps}" class="step">
+    <div>
+        <span class="step-number" th:text="${step.orderNumber}"></span>
+        <strong th:text="${step.title}"></strong>
+    </div>
+    <p th:text="${step.description}"></p>
+    <p class="deadline">Срок выполнения: <span th:text="${step.deadline}"></span></p>
+</div>
+</body>
+</html>
